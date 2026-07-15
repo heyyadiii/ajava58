@@ -22,8 +22,7 @@ public class InsertDemo2 extends HttpServlet
 		try
 		{
 		  Class.forName("com.mysql.cj.jdbc.Driver");
-		  Connection con=DriverManager.getConnection("jdbc:mysql:///adidb?useSSL=false&allowPublicKeyRetrieval=true","root","root");
-		  Statement  st=con.createStatement();
+Connection con=DriverManager.getConnection("jdbc:mysql://" + System.getenv("MYSQLHOST") + ":" + System.getenv("MYSQLPORT") + "/" + System.getenv("MYSQLDATABASE") + "?useSSL=false&allowPublicKeyRetrieval=true", System.getenv("MYSQLUSER"), System.getenv("MYSQLPASSWORD"));		  Statement  st=con.createStatement();
 		  st.executeUpdate("insert into insmarks values('"+s1+"','"+s2+"','"+s3+"','"+s4+"','"+s5+"')");
 		 
 		  con.close();

@@ -18,8 +18,7 @@ public class RegisDemo1 extends HttpServlet
 		try
 		{
 		  Class.forName("com.mysql.cj.jdbc.Driver");
-		   Connection con=DriverManager.getConnection("jdbc:mysql://localhost:/adidb?useSSL=false","root","root");
-		  Statement  st=con.createStatement();
+Connection con=DriverManager.getConnection("jdbc:mysql://" + System.getenv("MYSQLHOST") + ":" + System.getenv("MYSQLPORT") + "/" + System.getenv("MYSQLDATABASE") + "?useSSL=false&allowPublicKeyRetrieval=true", System.getenv("MYSQLUSER"), System.getenv("MYSQLPASSWORD"));		  Statement  st=con.createStatement();
 		  st.executeUpdate("insert into regis values('"+s1+"','"+s2+"','"+s3+"') ");
 		  con.close();
 		}

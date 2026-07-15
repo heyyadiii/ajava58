@@ -17,7 +17,7 @@ public class LoginDemo1 extends HttpServlet
 		try
 		{
 		  Class.forName("com.mysql.cj.jdbc.Driver");
-		   Connection con=DriverManager.getConnection("jdbc:mysql://localhost:/adidb?useSSL=false&allowPublicKeyRetrieval=true","root","root");
+		  Connection con=DriverManager.getConnection("jdbc:mysql://" + System.getenv("MYSQLHOST") + ":" + System.getenv("MYSQLPORT") + "/" + System.getenv("MYSQLDATABASE") + "?useSSL=false&allowPublicKeyRetrieval=true", System.getenv("MYSQLUSER"), System.getenv("MYSQLPASSWORD"));
 		  Statement  st=con.createStatement();
 		  ResultSet rs=st.executeQuery("select * from regis where UNAME='"+s1+"' AND UPASS='"+s2+"' ");
 		 

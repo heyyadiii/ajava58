@@ -16,8 +16,8 @@ public class UpdateDemo1 extends HttpServlet {
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/adidb?useSSL=false", "root", "root"); // fixed port
+           Connection con = DriverManager.getConnection(
+        "jdbc:mysql://" + System.getenv("MYSQLHOST") + ":" + System.getenv("MYSQLPORT") + "/" + System.getenv("MYSQLDATABASE") + "?useSSL=false&allowPublicKeyRetrieval=true", System.getenv("MYSQLUSER"), System.getenv("MYSQLPASSWORD"));
 
             Statement st = con.createStatement();
             int x = st.executeUpdate(
